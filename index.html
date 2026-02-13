@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A special Valentine's message for Prajakta 💗">
+<title>For Prajakta 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height:100vh;
+  font-family:'Montserrat', sans-serif;
+  background: linear-gradient(180deg, #fff0f5, #ffe4ec, #ffd6e8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  flex-direction:column;
+}
+
+h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(2rem, 8vw, 3.5rem);
+  color:#c2185b;
+  animation: fadeUp 2s ease forwards;
+  text-shadow: 0 0 20px rgba(194, 24, 91, 0.3);
+}
+
+h2 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.2rem, 5vw, 1.8rem);
+  color:#d81b60;
+  animation: fadeUp 2.5s ease forwards, pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+p {
+  font-size:clamp(1rem, 3vw, 1.2rem);
+  max-width:600px;
+  margin-top:20px;
+  padding: 0 20px;
+  color:#444;
+  animation: fadeUp 3s ease forwards;
+}
+
+.question {
+  margin-top:60px;
+}
+
+button {
+  padding:12px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+  transition: all 0.3s ease;
+  position:relative;
+}
+
+#yesBtn {
+  background:#e91e63;
+  color:white;
+}
+
+#yesBtn:hover {
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(233,30,99,0.6);
+}
+
+#noBtn {
+  background:#f8bbd0;
+}
+
+#finalMessage {
+  margin-top:30px;
+  font-size:1.2rem;
+  color:#880e4f;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.floating-heart {
+  position:absolute;
+  font-size:18px;
+  animation:rise 8s linear infinite;
+  opacity:0.6;
+  filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.8));
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from {transform:translateY(100vh) rotate(0deg); opacity:0.8;}
+  to {transform:translateY(-10vh) rotate(20deg); opacity:0;}
+}
+
+#musicToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #e91e63, #f06292);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(233,30,99,0.4);
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#musicToggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(233,30,99,0.6);
+}
+
+.countdown {
+  margin-top: 25px;
+  padding: 20px;
+  animation: fadeUp 2.5s ease forwards;
+}
+
+.countdown-label {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: #c2185b;
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 15px 20px;
+  min-width: 70px;
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.15);
+}
+
+.countdown-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 600;
+  color: #e91e63;
+  display: block;
+}
+
+.countdown-unit {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.valentines-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: #e91e63;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<h1>Hi Prajakta 🤍</h1>
+
+<div class="countdown" id="countdown">
+  <div class="countdown-label">💕 Valentine's Day in 💕</div>
+  <div class="countdown-timer">
+    <div class="countdown-item">
+      <span class="countdown-value" id="hours">00</span>
+      <span class="countdown-unit">Hours</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-value" id="minutes">00</span>
+      <span class="countdown-unit">Minutes</span>
+    </div>
+    <div class="countdown-item">
+      <span class="countdown-value" id="seconds">00</span>
+      <span class="countdown-unit">Seconds</span>
+    </div>
+  </div>
+</div>
+
+<p>
+Your caring heart and loving soul make my world softer, calmer, and more beautiful every single day.
+</p>
+
+<div class="question">
+  <h2>Will you be my Valentine? 🌹</h2>
+  <button id="yesBtn" aria-label="Yes, I will be your Valentine">Yes 🤍</button>
+  <button id="noBtn" aria-label="No">No 🥺</button>
+  <div id="finalMessage" role="alert">
+    You just made my heart the happiest it has ever been. 💗
+  </div>
+</div>
+
+<button id="musicToggle" aria-label="Toggle music">🎵</button>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+// Countdown Timer
+function updateCountdown() {
+  const now = new Date();
+  const valentinesDay = new Date(now.getFullYear(), 1, 14); // February 14
+  
+  // If Valentine's Day has passed this year, show celebration message
+  if (now >= valentinesDay) {
+    document.getElementById('countdown').innerHTML = '<div class="valentines-day">💖 Happy Valentine\'s Day! 💖</div>';
+    return;
+  }
+  
+  const diff = valentinesDay - now;
+  
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+  
+  // If less than 24 hours, show hours:minutes:seconds
+  if (days === 0) {
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  } else {
+    // Show days instead
+    document.querySelector('.countdown-timer').innerHTML = `
+      <div class="countdown-item">
+        <span class="countdown-value">${days}</span>
+        <span class="countdown-unit">Days</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value" id="hours">${String(hours).padStart(2, '0')}</span>
+        <span class="countdown-unit">Hours</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-value" id="minutes">${String(minutes).padStart(2, '0')}</span>
+        <span class="countdown-unit">Minutes</span>
+      </div>
+    `;
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+const finalMessage = document.getElementById("finalMessage");
+const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+// Set volume to 40% (adjust this value between 0.0 and 1.0)
+music.volume = 0.4;
+
+let noHoverCount = 0;
+let isMusicPlaying = false;
+
+// Music toggle button
+musicToggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (isMusicPlaying) {
+    music.pause();
+    musicToggle.innerText = "🔇";
+    isMusicPlaying = false;
+  } else {
+    music.play();
+    musicToggle.innerText = "🎵";
+    isMusicPlaying = true;
+  }
+});
+
+// Handle No button - works on both hover and touch
+function handleNoButton() {
+  noHoverCount++;
+
+  if (noHoverCount === 1) {
+    noBtn.style.transform = "translateX(40px)";
+  } 
+  else if (noHoverCount === 2) {
+    noBtn.style.transform = "scale(0.8)";
+  } 
+  else if (noHoverCount === 3) {
+    noBtn.innerText = "Are you sure? 🥺";
+  } 
+  else {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+}
+
+noBtn.addEventListener("mouseover", handleNoButton);
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  handleNoButton();
+});
+
+// Prevent No button from being clicked
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  handleNoButton();
+});
+
+yesBtn.addEventListener("click", () => {
+  finalMessage.style.opacity = "1";
+  
+  // Start music on Yes click
+  if (!isMusicPlaying) {
+    music.play();
+    isMusicPlaying = true;
+    musicToggle.innerText = "🎵";
+  }
+  
+  // Multiple confetti bursts for extra celebration!
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+  
+  setTimeout(() => {
+    confetti({
+      particleCount: 100,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+  }, 250);
+  
+  setTimeout(() => {
+    confetti({
+      particleCount: 100,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+  }, 400);
+  
+  // Heart-shaped confetti burst
+  setTimeout(() => {
+    confetti({
+      particleCount: 80,
+      spread: 100,
+      origin: { y: 0.5 },
+      shapes: ['circle'],
+      colors: ['#ff69b4', '#ff1493', '#db7093', '#ffb6c1', '#ffc0cb']
+    });
+  }, 600);
+});
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML = "🤍";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 15 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}, 700);
+</script>
+
+</body>
+</html>
